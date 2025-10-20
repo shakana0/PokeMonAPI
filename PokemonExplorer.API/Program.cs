@@ -1,4 +1,5 @@
 using Microsoft.OpenApi.Models;
+using PokemonExplorer.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Pokemon API", Version = "v1" });
+});
+
+
+builder.Services.AddHttpClient<IPokeMonClient, PokeMonClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["PokeApi:BaseUrl"]!);
 });
 
 var app = builder.Build();
