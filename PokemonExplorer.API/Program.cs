@@ -10,7 +10,7 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Pokemon API", Version = "v1" });
 });
-
+builder.Services.AddControllers();
 
 builder.Services.AddHttpClient<IPokeMonClient, PokeMonClient>(client =>
 {
@@ -27,5 +27,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.MapControllers();
 
 app.Run();
