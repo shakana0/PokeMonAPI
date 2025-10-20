@@ -8,9 +8,23 @@ namespace PokemonExplorer.Tests.Mocks
 {
     public static class MockHttpClient
     {
-        public static HttpClient CreateMockHttpClient(object responseObject)
+        public static HttpClient CreateMockHttpClient(HttpStatusCode statusCode = HttpStatusCode.OK, object? responseObject = null)
         {
-            var json = JsonSerializer.Serialize(responseObject);
+            string content;
+
+            if (responseObject is string str)
+            {
+                content = str;
+            }
+            else if (responseObject != null)
+            {
+                content = JsonSerializer.Serialize(responseObject);
+            }
+            else
+            {
+                content = string.Empty;
+            }
+
             var handler = new Mock<HttpMessageHandler>();
 
             handler
@@ -20,8 +34,8 @@ namespace PokemonExplorer.Tests.Mocks
                     ItExpr.IsAny<CancellationToken>())
                 .ReturnsAsync(new HttpResponseMessage
                 {
-                    StatusCode = HttpStatusCode.OK,
-                    Content = new StringContent(json, Encoding.UTF8, "application/json")
+                    StatusCode = statusCode,
+                    Content = new StringContent(content, Encoding.UTF8, "application/json")
                 });
 
             return new HttpClient(handler.Object)
