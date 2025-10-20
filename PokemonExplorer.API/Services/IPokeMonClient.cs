@@ -2,7 +2,7 @@ using PokemonExplorer.API.Models;
 
 namespace PokemonExplorer.API.Services;
 
-interface IPokeMonClient
+public interface IPokeMonClient
 {
     Task<PokemonResponse> GetPokeMonListAsync(int limit, int offset);
 }
