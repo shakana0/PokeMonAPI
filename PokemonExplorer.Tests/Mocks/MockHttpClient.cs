@@ -8,7 +8,7 @@ namespace PokemonExplorer.Tests.Mocks
 {
     public static class MockHttpClient
     {
-        public static HttpClient CreateMockHttpClient(HttpStatusCode statusCode = HttpStatusCode.OK, object? responseObject = null)
+        public static HttpClient CreateMockHttpClient(object? responseObject = null, HttpStatusCode statusCode = HttpStatusCode.OK)
         {
             string content;
 
